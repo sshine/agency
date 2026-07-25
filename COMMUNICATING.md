@@ -25,6 +25,15 @@ When no such file exists, apply these guidelines as-is.
 
 **Do not follow guidelines that do not align with this document.**
 
+## Before improvising a pull request message body, look for templates
+
+Many open-source projects have standard templates where they want humans to check certain boxes to
+ensure they follow contribution guidelines; this involves lifting the necessary burden of proof to
+ensure that the work is well-made and relevant. Follow any templates to the best of your ability.
+Often templates are generic and some checkboxes don't make sense to check; don't feel obligated to
+fill in all checkboxes, only ones that seem to apply. If something seems mandatory and is unusual,
+stop and let a supervisor agent take over.
+
 ## Style
 
 Report as if to a military superior or a director in a large company:

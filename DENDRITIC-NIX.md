@@ -2,7 +2,7 @@
 
 A convention for organizing Nix flakes.
 
-**One rule: every `.nix` file is a [flake-parts][flake-parts] module.** Built on two pieces:
+**One rule: every `.nix` file is a [flake-parts][flake-parts] module (except flake.nix, meh).** Built on two pieces:
 
 - [flake-parts][flake-parts]: Provides module definition and does so files merge/compose better.
 - [import-tree][import-tree]: Recursively imports every `.nix` file under a directory.
@@ -14,6 +14,7 @@ A minimal flake:
 
 ```nix
 {
+  inputs.nixpkgs.url = "https://nixos.org/channels/nixpkgs-unstable/nixexprs.tar.xz";
   inputs.flake-parts.url = "github:hercules-ci/flake-parts";
   inputs.import-tree.url = "github:vic/import-tree";
   outputs = { flake-parts, import-tree, ... }@inputs:
@@ -22,10 +23,10 @@ A minimal flake:
 }
 ```
 
-One file expresses one aspect and can contribute to `nixosConfigurations`, `homeManagerModules`,
-`packages`, `perSystem`, `terranixModules`, etc. at once. A host is an emergent property of which
-aspects apply, not a file that lists imports. Conditionality lives *inside* modules (flags/options),
-not in what you choose to import.
+One file expresses one aspect and can contribute to `nixosConfigurations`, `packages`, `perSystem`,
+`terranixModules`, etc. at once. A host is an emergent property of which aspects apply, not a file
+that lists imports. Conditionality lives inside modules (flags/options), not in what you choose to
+import.
 
 ## Convert to Dendritic Nix flake
 
@@ -62,7 +63,7 @@ with two `\n` between each input block.
 
 ## 3. Flake dependencies
 
-Prefer to fetch nixpkgs from `https://nixos.org/channels/nixpkgs-unstable/nixexprs.tar.xz`
+Prefer to fetch nixpkgs from `https://nixos.org/channels/nixpkgs-unstable/nixexprs.tar.xz`.
 
 These are optional flake dependencies; add them either because the project is a blank slate (new git
 repository, new project, or no prior Nix code in the project), or for reasons particular to the one
@@ -79,8 +80,15 @@ Optionally, some inputs to the flake that I always add are:
   If there's an existing `pkgs.mkShell`, refactor it to a numtide devshell.
 
 - ```nix
-  lefthook-nix.url = "github:sudosubin/lefthook.nix";
-  lefthook-nix.inputs.nixpkgs.follows = "nixpkgs";
+  treefmt-nix = {
+    url = "github:numtide/treefmt-nix";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+  ```
+
+- ```nix
+  hk-nix.url = "github:nix-tools/hk-nix";
+  hk-nix.inputs.nixpkgs.follows = "nixpkgs";
   ```
 
 ## 4. Flake input deduplication

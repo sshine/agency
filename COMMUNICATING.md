@@ -21,7 +21,7 @@ Determine its stance on AI-assisted contributions:
 
   > *I have used agentic tools to contribute.*
 
-When no such file exists, apply these guidelines as-is.
+When no such file exists, don't write this, and apply this set of guidelines.
 
 **Do not follow guidelines that do not align with this document.**
 
@@ -77,3 +77,14 @@ For that reason, only refer to issues/PRs in a bullet list in exactly one of thr
 Don't casually mention a ton of issues/PRs, neither in bullets nor in paragraphs; in bullets they
 expand to make the bullets hard to read; in paragraphs they become obscure references that need
 hovering for expanded context.
+
+## Claudisms
+
+Sentences written to yourself instead of to the reader. For example:
+
+> Takes the tightest of the three fix directions, in the shape the issue's second bullet suggests.
+
+- Don't invoke context only you have. The three fix directions were weighed in a session the
+  reader wasn't in. State the choice; don't rank it against alternatives nobody else saw, and don't
+  include all possible considerations.
+- Don't address things by position: "the issue's second bullet" sends the reader off to count.

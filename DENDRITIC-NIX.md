@@ -86,10 +86,18 @@ Optionally, some inputs to the flake that I always add are:
   };
   ```
 
+  treefmt-nix complements hk-nix by handling all code formatting.
+
+  once it's clear what types of syntaxes the project contains, try and add them to treefmt-nix.
+
 - ```nix
   hk-nix.url = "github:nix-tools/hk-nix";
   hk-nix.inputs.nixpkgs.follows = "nixpkgs";
   ```
+
+  hk-nix activates treefmt-nix and handles all linting and custom hooks.
+
+  pre-commit and commit-msg hooks must be blazing fast. pre-push can take a few seconds.
 
 ## 4. Flake input deduplication
 

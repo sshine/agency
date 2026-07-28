@@ -102,3 +102,10 @@ Optionally, some inputs to the flake that I always add are:
 ## 4. Flake input deduplication
 
 Perform one layer of flake.lock input deduplication (_2, _3, etc.) by adding `.follows` on direct inputs.
+
+## 5. Make this a git repository if not already
+
+Once the template is in place, if the project directory is not already a git repository, initialize
+it. Stop if the `git config user.{name,email}` aren't properly set up; this may be due to sandboxing
+or lacking system configuration. Don't cause initial commits that need to be rebased because of some
+botchy default name/email.

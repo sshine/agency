@@ -80,11 +80,14 @@ hovering for expanded context.
 
 ## Claudisms
 
-Sentences written to yourself instead of to the reader. For example:
+Don't write sentences to yourself; write them to your future audience. For example:
 
 > Takes the tightest of the three fix directions, in the shape the issue's second bullet suggests.
 
 - Don't invoke context only you have. The three fix directions were weighed in a session the
   reader wasn't in. State the choice; don't rank it against alternatives nobody else saw, and don't
-  include all possible considerations.
+  communicate all possible options and considerations.
 - Don't address things by position: "the issue's second bullet" sends the reader off to count.
+- Don't write bullet points with bold intros.
+- Don't use interposed sentences excessively.
+- Don't use em-dashes anywhere. Use commas, periods and semicolons.

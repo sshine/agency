@@ -2,7 +2,7 @@
 
 A convention for organizing Nix flakes.
 
-**One rule: every `.nix` file is a [flake-parts][flake-parts] module (except flake.nix, meh).** Built on two pieces:
+**One rule: every `.nix` file is a [flake-parts][flake-parts] module (except flake.nix):**
 
 - [flake-parts][flake-parts]: Provides module definition and does so files merge/compose better.
 - [import-tree][import-tree]: Recursively imports every `.nix` file under a directory.

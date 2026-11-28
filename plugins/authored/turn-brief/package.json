@@ -1,6 +1,6 @@
 {
   "name": "opencode-turn-brief-plugin",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "A model-written brief for each OpenCode turn",
   "type": "module",
   "exports": {

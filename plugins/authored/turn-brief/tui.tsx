@@ -549,7 +549,15 @@ export default Plugin.define({
       } catch (error) {
         if (requests.get(sessionID)?.id !== id) return;
         const message = error instanceof Error ? error.message : String(error);
-        put(sessionID, { pending: false, error: briefText(message, 80) });
+        // A provider gateway re-registers its models whenever the server
+        // reloads plugins; a brief that lands in that gap gets this error.
+        const hint = /model not found/i.test(message)
+          ? ", probably due to a provider reload."
+          : "";
+        put(sessionID, {
+          pending: false,
+          error: briefText(message, 80) + hint,
+        });
       } finally {
         clearTimeout(timer);
         if (requests.get(sessionID)?.id === id) requests.delete(sessionID);

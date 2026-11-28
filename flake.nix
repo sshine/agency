@@ -1,5 +1,5 @@
 {
-  description = "OpenCode V2 plugins, one directory each, with a dendritic flake";
+  description = "Skills, agents and OpenCode V2 plugins, with a dendritic flake";
 
   inputs = {
     nixpkgs.url = "https://nixos.org/channels/nixpkgs-unstable/nixexprs.tar.xz";

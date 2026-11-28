@@ -2,7 +2,8 @@
 default:
     @just --list
 
-# Link every plugin in this checkout into OpenCode's global plugin directory
+# Fallback: link every plugin under plugins/{authored,vendored} into OpenCode's global plugin directory.
+# `agency-manager install` is the primary installer.
 link-plugins:
     ./scripts/link-plugins.sh
 
@@ -10,7 +11,8 @@ link-plugins:
 unlink-plugins:
     ./scripts/link-plugins.sh --remove
 
-# Link every agent in this checkout into OpenCode's global agents directory
+# Fallback: link every agent under agents/{authored,vendored} into OpenCode's global agents directory.
+# `agency-manager install` is the primary installer.
 link-agents:
     ./scripts/link-agents.sh
 
@@ -30,9 +32,9 @@ fmt:
 fmt-check:
     treefmt --fail-on-change --no-cache
 
-# Lint the Nix sources (deadnix) and the TypeScript sources (oxlint)
+# Lint the Nix sources of this repository (deadnix) and the TypeScript plugins (oxlint)
 lint:
-    deadnix --fail .
+    deadnix --fail nix flake.nix
     oxlint --deny-warnings plugins
 
 # Evaluate the flake and run its checks

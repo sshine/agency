@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 #
-# Link every agent in this checkout into OpenCode's global agents directory.
+# Fallback installer: link every agent in this checkout into OpenCode's global
+# agents directory.
+#
+# `agency-manager install` is the primary installer. This script is kept for a
+# checkout without the binary and links every agent below agents/authored/ and
+# agents/vendored/ by its filename.
 #
 # OpenCode discovers each Markdown file under its agents directory, so a symlink
 # per agent keeps the checkout as the source of truth and config reloads pick up
@@ -29,7 +34,8 @@ esac
 mkdir -p "$target"
 
 status=0
-for source in "$root"/agents/*.md; do
+# agents/<source>/<name>.md: the source is authored or vendored.
+for source in "$root"/agents/*/*.md; do
   [[ -e $source ]] || continue
   name=$(basename "$source")
   link="$target/$name"
@@ -42,18 +48,23 @@ for source in "$root"/agents/*.md; do
     continue
   fi
 
-  if [[ -L $link && $(readlink "$link") == "$source" ]]; then
-    echo "ok       $name"
+  if [[ -L $link ]]; then
+    if [[ $(readlink "$link") == "$source" ]]; then
+      echo "ok       $name"
+    else
+      echo "refusing to replace $link: it points at $(readlink "$link"), not $source" >&2
+      status=1
+    fi
     continue
   fi
 
-  if [[ -e $link && ! -L $link ]]; then
+  if [[ -e $link ]]; then
     echo "refusing to replace $link: it is not a symlink" >&2
     status=1
     continue
   fi
 
-  ln -sfn "$source" "$link"
+  ln -s "$source" "$link"
   echo "linked   $name -> $source"
 done
 

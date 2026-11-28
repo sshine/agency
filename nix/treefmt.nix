@@ -18,6 +18,9 @@
         "result-*"
         "node_modules"
         "bun.lock"
+        # Skills are managed content: authored prompts plus vendored copies of
+        # upstream assets. Formatting them would rewrite the vendored pins.
+        "skills/**"
       ];
     };
   };

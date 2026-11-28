@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 #
-# Link every plugin in this checkout into OpenCode's global plugin directory.
+# Fallback installer: link every plugin in this checkout into OpenCode's global
+# plugin directory.
+#
+# `agency-manager install` is the primary installer. This script is kept for a
+# checkout without the binary and links every directory under plugins/authored/
+# and plugins/vendored/ by its basename.
 #
 # OpenCode discovers each directory under its plugins directory, so a symlink per
 # plugin keeps the checkout as the source of truth and /reload picks up edits.
@@ -28,9 +33,13 @@ esac
 mkdir -p "$target"
 
 status=0
-for source in "$root"/plugins/*/; do
+# plugins/<source>/<name>/: the source is authored or vendored, the basename is
+# the plugin name and the link name.
+for source in "$root"/plugins/*/*/; do
+  [[ -d $source ]] || continue
   source=${source%/}
   name=$(basename "$source")
+  [[ $name == .* ]] && continue
   link="$target/$name"
 
   if $remove; then
@@ -41,18 +50,23 @@ for source in "$root"/plugins/*/; do
     continue
   fi
 
-  if [[ -L $link && $(readlink "$link") == "$source" ]]; then
-    echo "ok       $name"
+  if [[ -L $link ]]; then
+    if [[ $(readlink "$link") == "$source" ]]; then
+      echo "ok       $name"
+    else
+      echo "refusing to replace $link: it points at $(readlink "$link"), not $source" >&2
+      status=1
+    fi
     continue
   fi
 
-  if [[ -e $link && ! -L $link ]]; then
+  if [[ -e $link ]]; then
     echo "refusing to replace $link: it is not a symlink" >&2
     status=1
     continue
   fi
 
-  ln -sfn "$source" "$link"
+  ln -s "$source" "$link"
   echo "linked   $name -> $source"
 done
 

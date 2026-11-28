@@ -1,5 +1,24 @@
 # Agent notes
 
+## Layout
+
+This repository holds three kinds of asset, split by kind and then by
+provenance:
+
+```
+skills/<authored|vendored>/<id>/SKILL.md
+agents/<authored|vendored>/<id>.md
+plugins/<authored|vendored>/<id>/
+```
+
+`agency.toml` (schema 2) lists every asset keyed by id, with the same
+`<authored|vendored>` value in `source`. Vendored entries pin `repo`, `path`,
+`branch` and `rev`; authored entries have only `source`. The Nix plugin
+discovery scans both plugin source directories and names plugins by their
+relative path (`authored/turn-timer`). `scripts/link-plugins.sh` and
+`scripts/link-agents.sh` are fallback installers; `agency-manager install` is
+the primary one.
+
 ## TUI plugin teardown
 
 `context.data.on` / `context.data.listen` are **not** cleaned up by OpenCode when

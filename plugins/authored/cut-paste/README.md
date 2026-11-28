@@ -17,18 +17,19 @@ The bindings apply to every OpenUI textarea in the TUI, not only the prompt.
 ## Install
 
 Clone the
-[plugin repository](https://github.com/sshine/opencode-plugins) and
+[agency repository](https://github.com/sshine/agency) and
 link this directory into OpenCode's global plugin directory:
 
 ```sh
-git clone git@github.com:sshine/opencode-plugins.git
-cd opencode-plugins
+git clone git@github.com:sshine/agency.git
+cd agency
 ./scripts/link-plugins.sh
 ```
 
 That links every plugin in the repository, `cut-paste` included. To link only this
-one, symlink `plugins/cut-paste` into `~/.config/opencode/plugins/cut-paste`
-yourself. No build step or `bun install` is required.
+one, symlink `plugins/authored/cut-paste` into
+`~/.config/opencode/plugins/cut-paste` yourself. No build step or
+`bun install` is required.
 
 To uninstall, remove the symlink and run `/reload` in OpenCode.
 

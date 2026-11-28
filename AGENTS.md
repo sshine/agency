@@ -19,6 +19,16 @@ relative path (`authored/turn-timer`). `scripts/link-plugins.sh` and
 `scripts/link-agents.sh` are fallback installers; `agency-manager install` is
 the primary one.
 
+## Plugin entry points
+
+Most plugins are TUI-only: their `package.json` exports `./tui` and nothing
+else. A plugin with server-side work exports `./server` as well, points `.` at
+that server entry, and may share the RPC contract through `./rpc`. The host
+loads `.` on the server and `./tui` in the TUI, so `terminal-title` keeps the
+model call and its storage on the server while the TUI only reads the cached
+title and applies it. The Nix check in `nix/checks.nix` still requires the
+`./tui` export for every plugin directory.
+
 ## TUI plugin teardown
 
 `context.data.on` / `context.data.listen` are **not** cleaned up by OpenCode when

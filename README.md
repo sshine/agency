@@ -8,6 +8,9 @@ listed in [`agency.toml`](agency.toml), and installed as symlinks by
 - **Skills** are directories with a `SKILL.md`.
 - **Agents** are single Markdown files with V2 frontmatter.
 - **Plugins** are directories with a `package.json` that exports `./tui`.
+  A plugin with server-side work also exports `./server`, points `.` at that
+  entry, and can share an RPC contract through `./rpc`; `terminal-title` does
+  this.
 
 ## Layout
 
@@ -99,15 +102,15 @@ Remove the links again with `./scripts/link-plugins.sh --remove` (or
 
 ## Plugins
 
-| Plugin                                                  | What it does                                                   |
-| ------------------------------------------------------- | -------------------------------------------------------------- |
-| [`cut-paste`](plugins/authored/cut-paste)               | Cut and paste with `ctrl+u` / `ctrl+k` / `ctrl+y` in the TUI   |
-| [`turn-timer`](plugins/authored/turn-timer)             | A live timer for the current turn, plus how long it took       |
-| [`turn-brief`](plugins/authored/turn-brief)             | A model-written brief per turn, plus `/brief` for the session  |
-| [`terminal-title`](plugins/authored/terminal-title)     | A rolling whole-session summary in the terminal title          |
-| [`session-location`](plugins/authored/session-location) | Keeps the working directory visible while a turn runs          |
-| [`session-activity`](plugins/authored/session-activity) | The running turn's current action in the composer's model line |
-| [`spinner-blips`](plugins/authored/spinner-blips)       | A red Knight Rider blip that sweeps three times each way       |
+| Plugin                                                  | What it does                                                          |
+| ------------------------------------------------------- | --------------------------------------------------------------------- |
+| [`cut-paste`](plugins/authored/cut-paste)               | Cut and paste with `ctrl+u` / `ctrl+k` / `ctrl+y` in the TUI          |
+| [`turn-timer`](plugins/authored/turn-timer)             | A live timer for the current turn, plus how long it took              |
+| [`turn-brief`](plugins/authored/turn-brief)             | A model-written brief per turn, plus `/brief` for the session         |
+| [`terminal-title`](plugins/authored/terminal-title)     | A rolling whole-session summary in the terminal title                 |
+| [`session-location`](plugins/authored/session-location) | Keeps the working directory visible on the start screen and in a turn |
+| [`session-activity`](plugins/authored/session-activity) | The running turn's current action in the composer's model line        |
+| [`spinner-blips`](plugins/authored/spinner-blips)       | A red Knight Rider blip that sweeps three times each way              |
 
 ## Agents
 

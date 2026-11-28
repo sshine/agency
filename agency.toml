@@ -1,6 +1,4 @@
-schema = 1
-
-[skills]
+schema = 2
 
 [skills.agentic-playwright-nix]
 source = "vendored"
@@ -86,7 +84,7 @@ source = "authored"
 
 [skills.manage-skills]
 source = "vendored"
-repo = "sshine/skillmgr"
+repo = "sshine/agency-manager"
 path = "skills/manage-skills"
 branch = "main"
 rev = "b0fcc3bedd99589f499599c2c670146195b8a776"
@@ -107,4 +105,31 @@ source = "authored"
 source = "authored"
 
 [skills.visual-app-acceptance]
+source = "authored"
+
+[skills.hickey]
+source = "authored"
+
+[agents.think]
+source = "authored"
+
+[plugins.cut-paste]
+source = "authored"
+
+[plugins.session-activity]
+source = "authored"
+
+[plugins.session-location]
+source = "authored"
+
+[plugins.spinner-blips]
+source = "authored"
+
+[plugins.terminal-title]
+source = "authored"
+
+[plugins.turn-brief]
+source = "authored"
+
+[plugins.turn-timer]
 source = "authored"

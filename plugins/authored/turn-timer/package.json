@@ -1,6 +1,6 @@
 {
   "name": "opencode-turn-timer-plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A live turn timer for OpenCode's TUI",
   "type": "module",
   "exports": {

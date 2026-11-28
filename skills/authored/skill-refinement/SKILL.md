@@ -134,7 +134,7 @@ rather than scoring it.
 
 If isolation still looks muddy — the run keeps drifting toward the original — fall back in this
 order: run the baseline and variants with the original skill temporarily uninstalled
-(`skillmgr uninstall <name>`, then `skillmgr install <name>` immediately after the run, in the same
+(`agency-manager uninstall <name>`, then `agency-manager install <name>` immediately after the run, in the same
 step so a dead session cannot leave the user without a skill); or give the synthetic task a surface
 that the original's description does not match while still exercising the refined rules, and note
 that this weakens the comparison.
@@ -193,7 +193,7 @@ lab until the user has decided: the outputs are the argument for or against the 
 Then ask which outcome the user wants. Do not apply anything before they answer:
 
 - **Update the skill in place.** The usual answer when the rules are general. Apply the diff, and if
-  the skill lives in `~/.agents/managed-skills`, commit it with a conventional commit.
+  the skill lives in `~/.config/agency-manager`, commit it with a conventional commit.
 - **Save as a separate skill.** Choose this only when the rules describe a genuinely different task
   or audience, and then propose a new name and a description whose triggers do not overlap the
   original's. Two skills that answer the same request make selection arbitrary, which is worse than
@@ -201,8 +201,8 @@ Then ask which outcome the user wants. Do not apply anything before they answer:
 - **Neither.** Keep the report as evidence and leave the skill alone; sometimes the diff shows the
   human edit was the exception.
 
-Check provenance before writing. `skillmgr list` reports `vendored` or `authored`. Editing a vendored
-skill in place creates drift that the next `skillmgr sync` or `skillmgr update` will erase, so
+Check provenance before writing. `agency-manager list` reports `vendored` or `authored`. Editing a vendored
+skill in place creates drift that the next `agency-manager sync` or `agency-manager update` will erase, so
 either send the change upstream to the repository it came from, or make the local copy authoritative
-first with `skillmgr remove <name> --keep-files` followed by
-`skillmgr adopt <name> --from skills/vendored/<name>` — and say which one you are doing.
+first with `agency-manager remove <name> --keep-files` followed by
+`agency-manager adopt <name> --from skills/vendored/<name>` — and say which one you are doing.

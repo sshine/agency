@@ -4,7 +4,7 @@ description: >-
   Start a repository from nothing: interview, git and forge setup, licenses, .gitignore,
   .envrc, CI and hashpinned workflows. Use when the request is to
   create/scaffold/bootstrap a new project/repository/CLI, from scratch, a new Rust project,
-  set up a repo like hashpinner or skillmgr, or set up CI and releases for a brand-new
+  set up a repo like hashpinner or agency-manager, or set up CI and releases for a brand-new
   repository. It unfolds into workspace, hooks, release (including the first tag and
   published assets) and Playwright/browser-test work as each becomes relevant. Not for
   adding features, CI steps or release targets to an existing repository.

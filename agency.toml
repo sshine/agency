@@ -87,7 +87,7 @@ source = "vendored"
 repo = "sshine/agency-manager"
 path = "skills/manage-skills"
 branch = "main"
-rev = "b0fcc3bedd99589f499599c2c670146195b8a776"
+rev = "a1a86288f0c1019a548c08c47831bc5e6d0303b6"
 
 [skills.project-creator]
 source = "authored"

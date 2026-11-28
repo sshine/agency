@@ -82,13 +82,6 @@ rev = "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064"
 [skills.nix-manage-dotfiles-softly]
 source = "authored"
 
-[skills.manage-skills]
-source = "vendored"
-repo = "sshine/agency-manager"
-path = "skills/manage-skills"
-branch = "main"
-rev = "a1a86288f0c1019a548c08c47831bc5e6d0303b6"
-
 [skills.project-creator]
 source = "authored"
 
@@ -109,6 +102,13 @@ source = "authored"
 
 [skills.hickey]
 source = "authored"
+
+[skills.manage-agency]
+source = "vendored"
+repo = "sshine/agency-manager"
+path = "skills/manage-agency"
+branch = "main"
+rev = "3eb3c69bc9f04a81dae317f3ffc479712cc3ed0e"
 
 [agents.think]
 source = "authored"

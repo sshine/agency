@@ -8,22 +8,18 @@ $ tmux display -p '#{pane_title}'
 Fixing the terminal title plugin
 ```
 
-- After every completed turn, one model call folds that turn into the session's
-  previous summary and writes a new title. The next call receives the updated
-  summary, so the title follows the session as a whole instead of narrating the
-  newest turn.
+- When a turn ends in a root session displayed in a TUI or open in one of its
+  tabs, that TUI asks the shared OpenCode server to update its summary and title.
+  Several TUIs attached to the same session can request the update, but the
+  server runs the model at most once per completion event. Sessions without an
+  attached TUI and subagent sessions do not trigger generation.
+- Only the TUI displaying that session can apply its title. A background tab
+  still gets its summary; switching to it retrieves the cached title.
 - The title is one line, with control characters and extra whitespace removed,
   and is capped at 60 characters by default.
-- Every root session keeps its own summary. A completed turn in another tab is
-  summarized, but the terminal title only changes when that session is the one
-  on screen; switching to a session with a summary applies it.
-- A turn that ends while that session's previous summary is still in flight is
-  ignored rather than stacked. Model and network failures leave the last good
-  title in place and never surface as a TUI error.
-- State lives in plugin memory, so `/reload` keeps the rolling summary. A TUI
-  restart starts over.
-- Subagent turns are skipped; they already appear in the parent transcript as
-  tool calls.
+- The server stores the latest title, rolling summary, and completion sequence
+  in plugin storage. They survive a TUI restart or `/reload`. A model failure
+  keeps the last good title and is not retried for the same completion.
 
 Like [`turn-brief`](../turn-brief), the plugin deliberately does nothing until
 you name a model. There is no default, to avoid spending money on every turn by
@@ -31,14 +27,16 @@ accident.
 
 ## Configure a model
 
-Configure a small, fast model through `cli.json`:
+Configure the plugin and a small, fast model in `opencode.json(c)` on the
+OpenCode server. This also loads its TUI part into connected clients. If you
+used the earlier TUI-only version, remove its entry from `cli.json`:
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/v2/cli.json",
+  "$schema": "https://opencode.ai/config.json",
   "plugins": [
     {
-      "package": "/home/me/opencode-plugins/plugins/terminal-title",
+      "package": "/home/me/agency/plugins/authored/terminal-title",
       "options": {
         "model": "opencode-go/claude-haiku-5-5",
       },
@@ -48,11 +46,10 @@ Configure a small, fast model through `cli.json`:
 ```
 
 `model` is `providerID/modelID`, matching the IDs that `opencode models` lists.
-`model: "default"` lets OpenCode pick the default model instead, and an
-`OPENCODE_TERMINAL_TITLE_MODEL` environment variable works as a fallback when the
-plugin is discovered from `~/.config/opencode/plugins/` without options.
-
-Without a model the plugin warns once and leaves the title unchanged.
+`model: "default"` lets OpenCode pick the default model instead.
+`OPENCODE_TERMINAL_TITLE_MODEL` in the server's environment is a fallback when
+no option is set. Without a model the plugin makes no calls and leaves the
+terminal title unchanged.
 
 The call goes through OpenCode's stateless `generate.text` endpoint, so it uses
 the providers and credentials already configured for OpenCode. It is resolved

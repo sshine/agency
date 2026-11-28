@@ -1,12 +1,17 @@
 {
   "name": "opencode-terminal-title-plugin",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A rolling session summary in the terminal title",
   "type": "module",
   "exports": {
-    "./tui": "./tui.tsx"
+    ".": "./server.ts",
+    "./server": "./server.ts",
+    "./tui": "./tui.tsx",
+    "./rpc": "./rpc.ts"
   },
   "files": [
+    "server.ts",
+    "rpc.ts",
     "tui.tsx",
     "README.md"
   ],

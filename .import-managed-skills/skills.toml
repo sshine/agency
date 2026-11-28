@@ -1,0 +1,110 @@
+schema = 1
+
+[skills]
+
+[skills.agentic-playwright-nix]
+source = "vendored"
+repo = "git@github.com:sshine/skills.git"
+path = "agentic-playwright-nix"
+branch = "main"
+rev = "86ae4393913502b1ee1a913a25c5925df27c82e1"
+
+[skills.blog-post]
+source = "vendored"
+repo = "git@github.com:sshine/skills.git"
+path = "blog-post"
+branch = "main"
+rev = "86ae4393913502b1ee1a913a25c5925df27c82e1"
+
+[skills.cli-demo-generator]
+source = "vendored"
+repo = "git@github.com:sshine/skills.git"
+path = "cli-demo-generator"
+branch = "main"
+rev = "86ae4393913502b1ee1a913a25c5925df27c82e1"
+
+[skills.explainer]
+source = "vendored"
+repo = "git@github.com:sshine/skills.git"
+path = "explainer"
+branch = "main"
+rev = "86ae4393913502b1ee1a913a25c5925df27c82e1"
+
+[skills.feature-e2e-nix]
+source = "vendored"
+repo = "git@github.com:sshine/skills.git"
+path = "feature-e2e-nix"
+branch = "main"
+rev = "86ae4393913502b1ee1a913a25c5925df27c82e1"
+
+[skills.find-skills]
+source = "vendored"
+repo = "git@github.com:sshine/skills.git"
+path = "find-skills"
+branch = "main"
+rev = "86ae4393913502b1ee1a913a25c5925df27c82e1"
+
+[skills.rust-best-practices]
+source = "vendored"
+repo = "git@github.com:sshine/skills.git"
+path = "rust-best-practices"
+branch = "main"
+rev = "86ae4393913502b1ee1a913a25c5925df27c82e1"
+
+[skills.justfile-hygiene]
+source = "vendored"
+repo = "git@github.com:eisbaw/mped-skills.git"
+path = "skills/justfile-hygiene"
+branch = "main"
+rev = "7338808c30caf8a5459d05c40e9bfd999704b5c5"
+
+[skills.android-app-reverser]
+source = "vendored"
+repo = "git@github.com:eisbaw/mped-skills.git"
+path = "skills/android-app-reverser"
+branch = "main"
+rev = "7338808c30caf8a5459d05c40e9bfd999704b5c5"
+
+[skills.dendritic-nix-flake]
+source = "authored"
+
+[skills.kokoro-speak]
+source = "authored"
+
+[skills.skill-refinement]
+source = "authored"
+
+[skills.skill-creator]
+source = "vendored"
+repo = "anthropics/skills"
+path = "skills/skill-creator"
+branch = "main"
+rev = "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064"
+
+[skills.nix-manage-dotfiles-softly]
+source = "authored"
+
+[skills.manage-skills]
+source = "vendored"
+repo = "sshine/skillmgr"
+path = "skills/manage-skills"
+branch = "main"
+rev = "b0fcc3bedd99589f499599c2c670146195b8a776"
+
+[skills.project-creator]
+source = "authored"
+
+[skills.rust-workspace]
+source = "authored"
+
+[skills.nix-git-hooks]
+source = "authored"
+
+[skills.binary-release]
+source = "authored"
+
+[skills.bump-and-release-e2e]
+source = "authored"
+
+[skills.visual-app-acceptance]
+source = "authored"

@@ -26,15 +26,17 @@
           };
         };
 
+        # Skills are managed content, including vendored Nix and scripts, so the
+        # linters only cover this repository's own sources and the plugins.
         pre-push.steps = {
           deadnix = {
             glob = "*.nix";
-            check = "${lib.getExe pkgs.deadnix} --fail {{files}}";
+            check = "${lib.getExe pkgs.deadnix} --fail nix flake.nix";
           };
 
           oxlint = {
             glob = "*.ts*";
-            check = "${lib.getExe pkgs.oxlint} --deny-warnings {{files}}";
+            check = "${lib.getExe pkgs.oxlint} --deny-warnings plugins";
           };
         };
 

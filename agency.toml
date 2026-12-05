@@ -133,3 +133,6 @@ source = "authored"
 
 [plugins.turn-timer]
 source = "authored"
+
+[plugins.subagent-meta]
+source = "authored"

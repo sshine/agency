@@ -22,11 +22,7 @@ branch = "main"
 rev = "86ae4393913502b1ee1a913a25c5925df27c82e1"
 
 [skills.explainer]
-source = "vendored"
-repo = "git@github.com:sshine/skills.git"
-path = "explainer"
-branch = "main"
-rev = "86ae4393913502b1ee1a913a25c5925df27c82e1"
+source = "authored"
 
 [skills.feature-e2e-nix]
 source = "vendored"
